@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Medical Clinic — Медицинский центр</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--neon-cyan:#00f5ff;--neon-blue:#4d7cff;--neon-purple:#a855f7;--neon-pink:#f472b6;--neon-green:#22ffaa;--bg-dark:#06080f;--bg-card:#0c1120;--bg-surface:#151d2e;--border-dark:rgba(77,124,255,0.15);--border-glow:rgba(0,245,255,0.3);--text-white:#f0f4ff;--text-gray:#8892a8;--text-dim:#5a6478;--glow-cyan:0 0 20px rgba(0,245,255,0.4),0 0 60px rgba(0,245,255,0.1);--ease-out-expo:cubic-bezier(0.16,1,0.3,1)}
+        [data-theme="light"]{--bg-dark:#f0f5ff;--bg-card:#ffffff;--bg-surface:#e4ecff;--border-dark:rgba(77,124,255,0.2);--border-glow:rgba(0,200,255,0.4);--text-white:#0a1628;--text-gray:#4a5568;--text-dim:#718096;--neon-cyan:#0099cc;--neon-blue:#2563eb;--neon-purple:#7c3aed;--neon-green:#059669;--glow-cyan:0 0 15px rgba(0,153,204,0.2),0 0 40px rgba(0,153,204,0.05)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',-apple-system,sans-serif;font-size:18px;line-height:1.7;color:var(--text-white);background:var(--bg-dark);overflow-x:hidden;transition:background 0.5s,color 0.5s}
+        h1,h2,h3{font-family:'Space Grotesk',sans-serif;text-wrap:balance;line-height:1.1}
+        @keyframes float{0%,100%{transform:translateY(0) rotate(0)}33%{transform:translateY(-22px) rotate(4deg)}66%{transform:translateY(-8px) rotate(-3deg)}}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+        @keyframes glow-pulse{0%,100%{box-shadow:var(--glow-cyan)}50%{box-shadow:0 0 40px rgba(0,245,255,0.6),0 0 100px rgba(0,245,255,0.2)}}
+        @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+        @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}}
+        @keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.2)}28%{transform:scale(1)}42%{transform:scale(1.2)}70%{transform:scale(1)}}
+        @keyframes morph{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+        @keyframes gradient-x{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes slideLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes slideRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes scaleIn{from{opacity:0;transform:scale(0.75)}to{opacity:1;transform:scale(1)}}
+        @keyframes orbit{from{transform:rotate(0) translateX(160px) rotate(0)}to{transform:rotate(360deg) translateX(160px) rotate(-360deg)}}
+        @keyframes particle-float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:.8}100%{transform:translateY(-100px) scale(1);opacity:0}}
+        @keyframes neon-breathe{0%,100%{opacity:.6;filter:blur(12px)}50%{opacity:1;filter:blur(18px)}}
+        @keyframes wave{0%{transform:rotate(0)}10%{transform:rotate(16deg)}20%{transform:rotate(-10deg)}30%{transform:rotate(16deg)}60%,100%{transform:rotate(0)}}
+
+        .particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+        .particle{position:absolute;border-radius:50%;opacity:0;animation:particle-float linear infinite}
+        .neon-line{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--neon-cyan),transparent);animation:neon-breathe 4s ease-in-out infinite;pointer-events:none}
+
+        .header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(6,8,15,0.75);backdrop-filter:blur(30px) saturate(1.5);border-bottom:1px solid var(--border-dark);transition:all 0.4s}
+        [data-theme="light"] .header{background:rgba(240,245,255,0.85)}
+        .header.scrolled{box-shadow:0 4px 40px rgba(0,245,255,0.06)}
+        .header-inner{max-width:1440px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+        .logo{font-family:'Space Grotesk';font-weight:700;font-size:1.5rem;color:var(--neon-cyan);display:flex;align-items:center;gap:12px;cursor:pointer;text-shadow:0 0 12px rgba(0,245,255,0.3);transition:all 0.3s}
+        .logo:hover{text-shadow:0 0 25px rgba(0,245,255,0.6)}
+        .logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-blue));display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--bg-dark);font-weight:900;box-shadow:var(--glow-cyan);animation:glow-pulse 4s ease-in-out infinite;transition:transform 0.3s var(--ease-out-expo)}
+        .logo:hover .logo-icon{transform:rotate(90deg) scale(1.15)}
+        .nav{display:flex;align-items:center;gap:6px}
+        .nav a{text-decoration:none;color:var(--text-gray);font-size:.875rem;font-weight:600;padding:10px 16px;border-radius:10px;transition:all 0.25s}
+        .nav a:hover{color:var(--neon-cyan);background:rgba(0,245,255,0.05)}
+        .nav a.active-link{color:var(--neon-cyan);background:rgba(0,245,255,0.08)}
+        .nav-cta{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-blue))!important;color:var(--bg-dark)!important;font-weight:700!important;box-shadow:var(--glow-cyan)}
+        .nav-cta:hover{transform:translateY(-2px)!important;box-shadow:0 0 40px rgba(0,245,255,0.5)!important}
+        .header-right{display:flex;align-items:center;gap:14px}
+        .lang-switcher{display:flex;gap:2px;background:var(--bg-card);border-radius:10px;padding:4px;border:1px solid var(--border-dark)}
+        .lang-btn{padding:6px 12px;border:none;background:transparent;border-radius:8px;font-size:.7rem;font-weight:700;cursor:pointer;color:var(--text-dim);transition:all 0.25s;text-transform:uppercase;letter-spacing:0.06em}
+        .lang-btn.active{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-blue));color:var(--bg-dark);box-shadow:var(--glow-cyan)}
+        .lang-btn:hover:not(.active){color:var(--neon-cyan)}
+        .theme-toggle{width:44px;height:44px;border-radius:50%;border:1px solid var(--border-dark);background:var(--bg-card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all 0.3s var(--ease-out-expo);position:relative;overflow:hidden}
+        .theme-toggle:hover{border-color:var(--neon-cyan);box-shadow:var(--glow-cyan);transform:rotate(25deg) scale(1.1)}
+        .theme-toggle .icon-sun,.theme-toggle .icon-moon{position:absolute;transition:transform 0.4s var(--ease-out-expo),opacity 0.3s}
+        [data-theme="dark"] .icon-sun{transform:translateY(30px) rotate(90deg);opacity:0}[data-theme="dark"] .icon-moon{transform:translateY(0);opacity:1}
+        [data-theme="light"] .icon-moon{transform:translateY(-30px) rotate(-90deg);opacity:0}[data-theme="light"] .icon-sun{transform:translateY(0);opacity:1}
+
+        .page{display:none}.page.active{display:block;animation:fadeUp 0.7s var(--ease-out-expo) both}
+        .section{padding:140px 40px;position:relative;overflow:hidden}.section-inner{max-width:1440px;margin:0 auto}
+        .section-header{text-align:center;margin-bottom:80px}
+        .section-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:rgba(0,245,255,0.06);border:1px solid rgba(0,245,255,0.15);border-radius:100px;font-size:.7rem;font-weight:700;color:var(--neon-cyan);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:20px}
+        .section-header h2{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--text-white);margin-bottom:16px;letter-spacing:-0.02em}
+        .section-header p{color:var(--text-gray);max-width:60ch;margin:0 auto;font-size:1.15rem}
+
+        .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:160px 40px 120px;overflow:hidden}
+        .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 20%,rgba(0,245,255,0.07) 0%,transparent 50%),radial-gradient(ellipse at 75% 80%,rgba(77,124,255,0.06) 0%,transparent 50%)}
+        .hero-orb{position:absolute;border-radius:50%;filter:blur(100px);animation:morph 20s ease-in-out infinite}
+        .hero-orb-1{width:700px;height:700px;background:rgba(0,245,255,0.08);top:-250px;right:-150px}
+        .hero-orb-2{width:500px;height:500px;background:rgba(168,85,247,0.06);bottom:-150px;left:-150px;animation-delay:-7s}
+        .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 70%)}
+        .hero-inner{max-width:1440px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.2fr 1fr;gap:100px;align-items:center;position:relative;z-index:3}
+        .hero-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;background:rgba(0,245,255,0.06);border:1px solid rgba(0,245,255,0.2);border-radius:100px;font-size:.75rem;font-weight:700;color:var(--neon-cyan);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:28px}
+        .hero-tag-dot{width:8px;height:8px;border-radius:50%;background:var(--neon-green);animation:pulse 2s infinite;box-shadow:0 0 8px var(--neon-green)}
+        .hero-content h1{font-size:clamp(3.5rem,7vw,5.5rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:28px;background:linear-gradient(135deg,var(--text-white) 0%,var(--neon-cyan) 40%,var(--neon-blue) 80%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:slideLeft 0.8s var(--ease-out-expo) 0.1s both,gradient-x 6s ease infinite}
+        .hero-content p{font-size:1.25rem;color:var(--text-gray);max-width:52ch;margin-bottom:40px;line-height:1.8;animation:slideLeft 0.8s var(--ease-out-expo) 0.2s both}
+        .hero-buttons{display:flex;gap:18px;flex-wrap:wrap;animation:slideLeft 0.8s var(--ease-out-expo) 0.3s both}
+        .btn-neon{display:inline-flex;align-items:center;gap:10px;padding:18px 36px;border-radius:14px;font-weight:700;font-size:1rem;border:none;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;transition:transform 0.25s var(--ease-out-expo),box-shadow 0.3s}
+        .btn-neon-primary{background:linear-gradient(135deg,var(--neon-cyan),var(--neon-blue));color:var(--bg-dark);box-shadow:var(--glow-cyan)}
+        .btn-neon-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%);transition:transform 0.6s}
+        .btn-neon-primary:hover::before{transform:translateX(100%)}.btn-neon-primary:hover{transform:translateY(-4px);box-shadow:0 0 50px rgba(0,245,255,0.5)}
+        .btn-neon-outline{background:transparent;color:var(--neon-cyan);border:2px solid rgba(0,245,255,0.3)}
+        .btn-neon-outline:hover{border-color:var(--neon-cyan);box-shadow:var(--glow-cyan);transform:translateY(-3px)}
+        .hero-visual{position:relative;height:560px;display:flex;align-items:center;justify-content:center;animation:slideRight 0.8s var(--ease-out-expo) 0.3s both}
+        .hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(0,245,255,0.12);animation:spin 30s linear infinite}
+        .hero-ring-1{width:380px;height:380px}.hero-ring-2{width:300px;height:300px;border-color:rgba(168,85,247,0.1);animation-direction:reverse;animation-duration:22s}.hero-ring-3{width:450px;height:450px;border-color:rgba(34,255,170,0.07);animation-duration:40s}
+        .hero-center-card{background:var(--bg-card);border:1px solid var(--border-glow);border-radius:32px;padding:56px;text-align:center;position:relative;z-index:2;box-shadow:var(--glow-cyan),0 32px 80px rgba(0,0,0,0.4);animation:scaleIn 0.7s var(--ease-out-expo) 0.5s both;transition:transform 0.4s var(--ease-out-expo)}
+        .hero-center-card:hover{transform:scale(1.06) rotate(1deg)}
+        .hero-center-card .icon{font-size:5rem;margin-bottom:18px;animation:heartbeat 3s ease-in-out infinite;filter:drop-shadow(0 0 25px rgba(0,245,255,0.5))}
+        .hero-center-card h3{font-size:1.3rem;font-weight:800;color:var(--neon-cyan)}
+        .orbit-item{position:absolute;animation:orbit 14s linear infinite;font-size:2.2rem;filter:drop-shadow(0 0 12px rgba(0,245,255,0.5))}
+        .orbit-item:nth-child(2){animation-delay:-3.5s}.orbit-item:nth-child(3){animation-delay:-7s}.orbit-item:nth-child(4){animation-delay:-10.5s}
+        .floating-badge{position:absolute;background:var(--bg-card);border:1px solid var(--border-glow);border-radius:16px;padding:12px 18px;display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;color:var(--text-white);box-shadow:var(--glow-cyan);z-index:5}
+        .floating-badge-1{top:40px;right:10px;animation:float 5s ease-in-out infinite}
+        .floating-badge-2{bottom:60px;left:-10px;animation:float 6s ease-in-out 1s infinite}
+        .floating-badge-3{top:55%;right:-30px;animation:float 5.5s ease-in-out 2s infinite}
+        .badge-dot{width:10px;height:10px;border-radius:50%;animation:pulse 2s infinite}
+        .badge-dot-green{background:var(--neon-green);box-shadow:0 0 10px var(--neon-green)}
+        .badge-dot-blue{background:var(--neon-blue);box-shadow:0 0 10px var(--neon-blue)}
+        .badge-dot-purple{background:var(--neon-purple);box-shadow:0 0 10px var(--neon-purple)}
+
+        .stats{max-width:1440px;margin:-70px auto 0;padding:0 40px;position:relative;z-index:10}
+        .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg-card);border:1px solid var(--border-glow);border-radius:24px;overflow:hidden;box-shadow:var(--glow-cyan),0 24px 72px rgba(0,0,0,0.3)}
+        .stat-item{text-align:center;padding:40px 20px;position:relative;transition:background 0.3s}
+        .stat-item:hover{background:rgba(0,245,255,0.04)}
+        .stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:linear-gradient(to bottom,transparent,var(--border-glow),transparent)}
+        .stat-number{font-family:'Space Grotesk';font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .stat-label{font-size:.75rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-top:6px}
+
+        .about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:100px;align-items:center}
+        .about-content h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:24px;color:var(--text-white)}
+        .about-content p{color:var(--text-gray);line-height:1.9;margin-bottom:18px;font-size:1.1rem}
+        .features-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .feature-card{padding:32px 28px;background:var(--bg-card);border-radius:18px;border:1px solid var(--border-dark);transition:all 0.35s var(--ease-out-expo);position:relative;overflow:hidden}
+        .feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-purple));opacity:0;transition:opacity 0.3s}
+        .feature-card:hover{transform:translateY(-10px);border-color:var(--border-glow);box-shadow:var(--glow-cyan)}.feature-card:hover::before{opacity:1}
+        .feature-emoji{font-size:2.5rem;margin-bottom:16px;display:block}
+        .feature-card h4{font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--text-white)}
+        .feature-card p{font-size:.9rem;color:var(--text-dim);line-height:1.6;margin:0}
+
+        .trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+        .trust-item{text-align:center;padding:36px 20px;background:var(--bg-card);border:1px solid var(--border-dark);border-radius:18px;transition:all 0.35s var(--ease-out-expo)}
+        .trust-item:hover{transform:translateY(-8px);border-color:var(--border-glow);box-shadow:var(--glow-cyan)}
+        .trust-number{font-family:'Space Grotesk';font-size:2.75rem;font-weight:900;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+        .trust-label{font-size:.8rem;color:var(--text-gray);font-weight:600}
+
+        .welcome-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+        .welcome-feature{display:flex;align-items:flex-start;gap:16px;padding:24px;background:var(--bg-card);border:1px solid var(--border-dark);border-radius:16px;transition:all 0.3s var(--ease-out-expo);text-align:left}
+        .welcome-feature:hover{border-color:var(--border-glow);transform:translateY(-4px)}
+        .welcome-feature .wf-icon{font-size:2rem;min-width:40px}
+        .welcome-feature h4{font-size:.9375rem;font-weight:700;color:var(--text-white);margin-bottom:6px}
+        .welcome-feature p{font-size:.8125rem;color:var(--text-dim);margin:0;line-height:1.5}
+
+        .service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+        .service-card{background:var(--bg-card);border:1px solid var(--border-dark);border-radius:20px;padding:36px 28px;transition:all 0.35s var(--ease-out-expo);cursor:default}
+        .service-card:hover{transform:translateY(-10px) scale(1.02);border-color:var(--border-glow);box-shadow:var(--glow-cyan)}
+        .service-card .emoji{font-size:3rem;margin-bottom:16px;display:block;filter:drop-shadow(0 0 12px rgba(0,245,255,0.3))}
+        .service-card h3{font-size:1.15rem;font-weight:700;color:var(--text-white);margin-bottom:10px}
+        .service-card p{font-size:.9rem;color:var(--text-dim);line-height:1.7}
+
+        .doctors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+        .doctor-card{background:var(--bg-card);border:1px solid var(--border-dark);border-radius:24px;padding:36px 28px;transition:all 0.4s var(--ease-out-expo);position:relative}
+        .doctor-card::before{content:'';position:absolute;inset:-1px;border-radius:25px;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple),var(--neon-green));background-size:300% 300%;animation:gradient-x 4s ease infinite;z-index:-1;opacity:0;transition:opacity 0.4s}
+        .doctor-card:hover{transform:translateY(-10px)}.doctor-card:hover::before{opacity:1}
+        .doctor-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(0,245,255,0.15),rgba(168,85,247,0.15));display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:2rem;transition:transform 0.4s var(--ease-out-expo)}
+        .doctor-card:hover .doctor-avatar{transform:scale(1.15) rotate(-5deg)}
+        .doctor-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--text-white)}
+        .doctor-specialty{font-size:.9rem;color:var(--neon-cyan);font-weight:600;margin-bottom:12px}
+        .doctor-desc{font-size:.875rem;color:var(--text-dim);line-height:1.6}
+
+        .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+        .contact-text h2{font-size:clamp(2.25rem,4vw,3.5rem);font-weight:900;color:var(--text-white);margin-bottom:20px}
+        .contact-text p{color:var(--text-gray);margin-bottom:32px;line-height:1.8;font-size:1.1rem}
+        .contact-info-item{display:flex;align-items:center;gap:16px;padding:18px 22px;background:var(--bg-card);border:1px solid var(--border-dark);border-radius:14px;margin-bottom:12px;font-size:1rem;color:var(--text-gray);transition:all 0.25s var(--ease-out-expo)}
+        .contact-info-item:hover{border-color:var(--border-glow);transform:translateX(8px);box-shadow:var(--glow-cyan)}
+        .contact-form{background:var(--bg-card);border:1px solid var(--border-glow);border-radius:28px;padding:48px;box-shadow:var(--glow-cyan),0 32px 80px rgba(0,0,0,0.3)}
+        .form-group{margin-bottom:22px}
+        .form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--text-dim);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.06em}
+        .form-group input,.form-group textarea{width:100%;padding:16px 20px;border:2px solid var(--border-dark);border-radius:14px;font-family:inherit;font-size:1rem;background:var(--bg-surface);color:var(--text-white);outline:none;transition:all 0.25s}
+        .form-group input:focus,.form-group textarea:focus{border-color:var(--neon-cyan);box-shadow:0 0 0 4px rgba(0,245,255,0.1),var(--glow-cyan);background:var(--bg-card)}
+        .form-group input.error{border-color:#ff4444}
+        .form-group textarea{resize:vertical;min-height:100px}
+        .form-submit{width:100%;padding:18px;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-blue));color:var(--bg-dark);border:none;border-radius:14px;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:var(--glow-cyan);transition:all 0.25s var(--ease-out-expo);position:relative;overflow:hidden}
+        .form-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform 0.5s}
+        .form-submit:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(0,245,255,0.5)}.form-submit:hover::before{transform:translateX(100%)}
+        .form-success{display:none;text-align:center;padding:40px 20px;animation:scaleIn 0.5s var(--ease-out-expo) both}
+        .form-success.show{display:block}
+        .form-success .icon{font-size:4rem;margin-bottom:16px;animation:heartbeat 2s ease-in-out infinite}
+        .form-success h3{font-size:1.5rem;font-weight:800;color:var(--neon-green);margin-bottom:10px}
+        .form-success p{color:var(--text-gray)}
+
+        .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+        .news-item{background:var(--bg-card);border:1px solid var(--border-dark);border-radius:22px;padding:36px 28px;transition:all 0.35s var(--ease-out-expo)}
+        .news-item:hover{transform:translateY(-8px);border-color:var(--border-glow);box-shadow:var(--glow-cyan)}
+        .news-emoji{font-size:2.5rem;margin-bottom:16px;display:block;animation:wiggle 3s ease-in-out infinite}
+        .news-date{font-size:.7rem;font-weight:700;color:var(--neon-cyan);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px}
+        .news-item h3{font-size:1.05rem;font-weight:700;line-height:1.5;color:var(--text-white);margin-bottom:10px}
+        .news-item p{font-size:.875rem;color:var(--text-dim);line-height:1.6}
+
+        .stars{display:flex;gap:8px;margin-bottom:20px;justify-content:center}
+        .star{font-size:2rem;cursor:pointer;transition:transform 0.2s;opacity:0.4}.star.active{opacity:1;transform:scale(1.2)}
+        .review-form{max-width:700px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border-dark);border-radius:24px;padding:48px}
+
+        .footer{background:var(--bg-card);border-top:1px solid var(--border-dark);padding:80px 40px 40px}
+        .footer-inner{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px}
+        .footer .logo{margin-bottom:18px}.footer-brand p{font-size:.9375rem;color:var(--text-dim);line-height:1.7}
+        .footer h4{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--neon-cyan);margin-bottom:18px}
+        .footer ul{list-style:none}.footer li{margin-bottom:12px}
+        .footer a{color:var(--text-dim);text-decoration:none;font-size:.9375rem;transition:color 0.2s}.footer a:hover{color:var(--neon-cyan)}
+        .footer-bottom{max-width:1440px;margin:56px auto 0;padding-top:28px;border-top:1px solid var(--border-dark);font-size:.8125rem;color:var(--text-dim);text-align:center}
+
+        .sticker{position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 0 14px rgba(0,245,255,0.4))}
+        .reveal{opacity:0;transform:translateY(50px);transition:opacity 0.9s var(--ease-out-expo),transform 0.9s var(--ease-out-expo)}.reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.9s var(--ease-out-expo),transform 0.9s var(--ease-out-expo)}.reveal-left.visible{opacity:1;transform:translateX(0)}
+        .reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.9s var(--ease-out-expo),transform 0.9s var(--ease-out-expo)}.reveal-right.visible{opacity:1;transform:translateX(0)}
+        .back-top{position:fixed;bottom:28px;right:28px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-blue));color:var(--bg-dark);border:none;cursor:pointer;font-size:1.3rem;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s var(--ease-out-expo);z-index:999;box-shadow:var(--glow-cyan)}.back-top.show{opacity:1;transform:translateY(0)}.back-top:hover{transform:translateY(-5px) scale(1.1)}
+        .mobile-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:6px}.mobile-toggle span{display:block;width:22px;height:2px;background:var(--text-white);border-radius:2px}
+        @media(max-width:1024px){.hero-inner{grid-template-columns:1fr;gap:48px}.hero-visual{height:380px}.about-grid{grid-template-columns:1fr;gap:56px}.contact-grid{grid-template-columns:1fr;gap:48px}.footer-inner{grid-template-columns:1fr 1fr;gap:36px}.stats-grid{grid-template-columns:repeat(3,1fr)}}
+        @media(max-width:768px){.nav{display:none}.mobile-toggle{display:flex}.nav.active{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg-dark);padding:24px;border-bottom:1px solid var(--border-dark);gap:10px}.hero{min-height:auto;padding:130px 20px 80px}.hero-content h1{font-size:2.5rem}.stats-grid{grid-template-columns:repeat(2,1fr)}.features-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr;gap:28px}.section{padding:100px 20px}.sticker{display:none}body{font-size:16px}.trust-grid{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<header class="header" id="header"><div class="header-inner"><div class="logo" onclick="navigateTo('home')"><span class="logo-icon">+</span> NANO Medical</div><nav class="nav" id="nav"><a href="#" data-page="home" class="active-link" data-i18n="nav_home">Главная</a><a href="#" data-page="services" data-i18n="nav_services">Услуги</a><a href="#" data-page="clinic" data-i18n="nav_clinic">Клиника</a><a href="#" data-page="doctors" data-i18n="nav_doctors">Врачи</a><a href="#" data-page="news" data-i18n="nav_news">Новости</a><a href="#" data-page="contact" class="nav-cta" data-i18n="nav_cta">Записаться</a></nav><div class="header-right"><div class="lang-switcher"><button class="lang-btn" data-lang="uz" onclick="switchLang('uz')">UZ</button><button class="lang-btn active" data-lang="ru" onclick="switchLang('ru')">RU</button><button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button></div><button class="theme-toggle" onclick="toggleTheme()"><span class="icon-sun">☀️</span><span class="icon-moon">🌙</span></button><button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button></div></div></header>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+<section class="hero"><div class="hero-bg"></div><div class="hero-orb hero-orb-1"></div><div class="hero-orb hero-orb-2"></div><div class="hero-grid"></div>
+<div class="sticker" style="top:12%;left:5%;font-size:3rem;animation:float 6s ease-in-out infinite">💊</div><div class="sticker" style="top:22%;right:8%;font-size:2.5rem;animation:bounce 3s ease-in-out infinite">🩺</div><div class="sticker" style="top:60%;left:3%;font-size:2rem;animation:spin 15s linear infinite">⚕️</div><div class="sticker" style="top:78%;right:5%;font-size:2.8rem;animation:heartbeat 2.5s ease-in-out infinite">🫀</div>
+<div class="hero-inner"><div class="hero-content"><div class="hero-tag"><span class="hero-tag-dot"></span><span data-i18n="hero_tag">Ведущая клиника Узбекистана</span></div><h1 data-i18n="hero_title">Современная медицина мирового уровня</h1><p data-i18n="hero_desc">Nano Medical Clinic является уникальным, ведущим в Узбекистане современным лечебно-диагностическим, научно-исследовательским медицинским центром. Наша клиника применяет самые современные методы лечения.</p><div class="hero-buttons"><a href="#" class="btn-neon btn-neon-primary" onclick="navigateTo('contact');return false" data-i18n="hero_btn1">📞 Записаться на приём</a><a href="#" class="btn-neon btn-neon-outline" onclick="navigateTo('services');return false" data-i18n="hero_btn2">🏥 Наши услуги</a></div></div>
+<div class="hero-visual"><div class="hero-ring hero-ring-1"></div><div class="hero-ring hero-ring-2"></div><div class="hero-ring hero-ring-3"></div><div class="orbit-item">💊</div><div class="orbit-item">🩺</div><div class="orbit-item">💉</div><div class="orbit-item">🧬</div><div class="hero-center-card"><div class="icon">🏥</div><h3>Nano Medical</h3></div><div class="floating-badge floating-badge-1"><span class="badge-dot badge-dot-green"></span><span data-i18n="badge_open">Открыто</span></div><div class="floating-badge floating-badge-2"><span class="badge-dot badge-dot-blue"></span><span>99%</span></div><div class="floating-badge floating-badge-3"><span class="badge-dot badge-dot-purple"></span><span>50+</span></div></div></div></section>
+<section class="stats"><div class="stats-grid reveal"><div class="stat-item"><div class="stat-number">50+</div><div class="stat-label" data-i18n="stat_doctors">Квалифицированные врачи</div></div><div class="stat-item"><div class="stat-number">19</div><div class="stat-label" data-i18n="stat_departments">Диагностические отделения</div></div><div class="stat-item"><div class="stat-number">20+</div><div class="stat-label" data-i18n="stat_experience">Лет опыта</div></div><div class="stat-item"><div class="stat-number">100+</div><div class="stat-label" data-i18n="stat_patients">Пациентов каждый день</div></div><div class="stat-item"><div class="stat-number">99%</div><div class="stat-label" data-i18n="stat_accuracy">Точность диагностики</div></div></div></section>
+<section class="section"><div class="section-inner"><div class="section-header reveal"><div class="section-tag" data-i18n="welcome_tag">Добро пожаловать</div><h2 data-i18n="welcome_title">Многопрофильная клиника</h2><p data-i18n="welcome_desc">Здесь, в атмосфере покоя и защищенности, Вы сможете расслабиться, восстановить здоровье и набраться сил.</p></div>
+<div class="welcome-features reveal"><div class="welcome-feature"><span class="wf-icon">🔬</span><div><h4 data-i18n="wf1_t">Современное оборудование</h4><p data-i18n="wf1_d">Мы используем только самое современное оборудование для точной диагностики</p></div></div><div class="welcome-feature"><span class="wf-icon">🏥</span><div><h4 data-i18n="wf2_t">Лучшие клиники-партнёры</h4><p data-i18n="wf2_d">Сотрудничаем с лучшими европейскими клиниками</p></div></div><div class="welcome-feature"><span class="wf-icon">🌍</span><div><h4 data-i18n="wf3_t">Международные стандарты</h4><p data-i18n="wf3_d">Все специалисты стажируются за границей</p></div></div><div class="welcome-feature"><span class="wf-icon">👤</span><div><h4 data-i18n="wf4_t">Индивидуальный подход</h4><p data-i18n="wf4_d">Каждый пациент имеет собственный план лечения</p></div></div></div></div></section>
+<section class="section" style="background:var(--bg-card)"><div class="section-inner"><div class="section-header reveal"><div class="section-tag" data-i18n="trust_tag">Наши показатели</div><h2 data-i18n="trust_title">Почему нам доверяют?</h2></div><div class="trust-grid reveal"><div class="trust-item"><div class="trust-number">100%</div><div class="trust-label" data-i18n="tr1">Качество</div></div><div class="trust-item"><div class="trust-number">99%</div><div class="trust-label" data-i18n="tr2">Удобство</div></div><div class="trust-item"><div class="trust-number">100%</div><div class="trust-label" data-i18n="tr3">Санитария</div></div><div class="trust-item"><div class="trust-number">50+</div><div class="trust-label" data-i18n="tr4">Врачи</div></div><div class="trust-item"><div class="trust-number">19</div><div class="trust-label" data-i18n="tr5">Отделения</div></div><div class="trust-item"><div class="trust-number">20+</div><div class="trust-label" data-i18n="tr6">Лет опыта</div></div><div class="trust-item"><div class="trust-number">100+</div><div class="trust-label" data-i18n="tr7">Пациентов/день</div></div><div class="trust-item"><div class="trust-number">99%</div><div class="trust-label" data-i18n="tr8">Точность</div></div><div class="trust-item"><div class="trust-number">1</div><div class="trust-label" data-i18n="tr9">Филиал</div></div></div></div></section>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="page-services"><section class="section" style="padding-top:160px"><div class="section-inner"><div class="section-header reveal"><div class="section-tag" data-i18n="services_tag">Наши услуги</div><h2 data-i18n="services_title">Полный спектр медицинских услуг</h2><p data-i18n="services_desc">Комплексное обследование и квалифицированная помощь по 16 направлениям</p></div><div class="service-grid reveal"><div class="service-card"><span class="emoji">☢️</span><h3 data-i18n="svc_nuclear">Нуклеарная медицина</h3><p data-i18n="svc_nuclear_d">Современные методы диагностики и лечения с использованием радиоактивных изотопов</p></div><div class="service-card"><span class="emoji">🩸</span><h3 data-i18n="svc_dialysis">Гемодиализ</h3><p data-i18n="svc_dialysis_d">Очищение крови опытными клиницистами-нефрологами</p></div><div class="service-card"><span class="emoji">🧠</span><h3 data-i18n="svc_neuro">Невропатология</h3><p data-i18n="svc_neuro_d">Диагностика и лечение заболеваний нервной системы</p></div><div class="service-card"><span class="emoji">❤️</span><h3 data-i18n="svc_cardio">Кардиология</h3><p data-i18n="svc_cardio_d">Сердечно-сосудистые заболевания, аритмология</p></div><div class="service-card"><span class="emoji">👂</span><h3 data-i18n="svc_ent">ЛОР</h3><p data-i18n="svc_ent_d">Заболевания уха, горла и носа</p></div><div class="service-card"><span class="emoji">👁️</span><h3 data-i18n="svc_eye">Офтальмология</h3><p data-i18n="svc_eye_d">Диагностика и лечение заболеваний глаз</p></div><div class="service-card"><span class="emoji">🦷</span><h3 data-i18n="svc_dental">Стоматология</h3><p data-i18n="svc_dental_d">Лечение, протезирование, имплантация</p></div><div class="service-card"><span class="emoji">🦴</span><h3 data-i18n="svc_density">Денситометрия</h3><p data-i18n="svc_density_d">Измерение плотности костной ткани</p></div><div class="service-card"><span class="emoji">🧪</span><h3 data-i18n="svc_lab">Лаборатория</h3><p data-i18n="svc_lab_d">Все виды клинических и биохимических анализов</p></div><div class="service-card"><span class="emoji">📷</span><h3 data-i18n="svc_xray">Рентген</h3><p data-i18n="svc_xray_d">Цифровая рентгенография</p></div><div class="service-card"><span class="emoji">🤰</span><h3 data-i18n="svc_gyn">Гинекология</h3><p data-i18n="svc_gyn_d">Диагностика, лечение, ведение беременности</p></div><div class="service-card"><span class="emoji">🦿</span><h3 data-i18n="svc_ortho">Ортопедия</h3><p data-i18n="svc_ortho_d">Лечение опорно-двигательного аппарата</p></div><div class="service-card"><span class="emoji">💪</span><h3 data-i18n="svc_rheum">Ревматология</h3><p data-i18n="svc_rheum_d">Ревматические заболевания</p></div><div class="service-card"><span class="emoji">🔍</span><h3 data-i18n="svc_endo">Эндоскопия</h3><p data-i18n="svc_endo_d">Гастроскопия, колоноскопия, бронхоскопия</p></div><div class="service-card"><span class="emoji">⚡</span><h3 data-i18n="svc_physio">Физиотерапия</h3><p data-i18n="svc_physio_d">Современные методы реабилитации</p></div><div class="service-card"><span class="emoji">🧬</span><h3 data-i18n="svc_neurosurg">Нейрохирургия</h3><p data-i18n="svc_neurosurg_d">Хирургия головного и спинного мозга</p></div></div></div></section></div>
+
+<!-- CLINIC -->
+<div class="page" id="page-clinic"><section class="section" style="padding-top:160px"><div class="section-inner"><div class="section-header reveal"><div class="section-tag" data-i18n="clinic_tag">Наша клиника</div><h2 data-i18n="clinic_title">О Nano Medical Clinic</h2><p data-i18n="clinic_subtitle">Ведущий медицинский центр Узбекистана с более чем 20-летним опытом</p></div><div class="about-grid reveal"><div><p style="color:var(--text-gray);line-height:2;margin-bottom:18px;font-size:1.15rem" data-i18n="clinic_p1">Nano Medical Clinic является уникальным, ведущим в Узбекистане современным лечебно-диагностическим, научно-исследовательским медицинским центром.</p><p style="color:var(--text-gray);line-height:2;margin-bottom:18px;font-size:1.15rem" data-i18n="clinic_p2">В подразделениях работают высококлассные специалисты клиницисты-нефрологи, эндокринологи, врачи нуклеарной медицины, невропатологи, кардиологи, офтальмологи, травматологи.</p><p style="color:var(--text-gray);line-height:2;font-size:1.15rem" data-i18n="clinic_p3">Основная цель: высококвалифицированная помощь на уровне мировых стандартов.</p></div><div class="features-grid"><div class="feature-card"><span class="feature-emoji">🏆</span><h4 data-i18n="cf1">20+ лет опыта</h4><p data-i18n="cf1d">Более 20 лет успешной работы</p></div><div class="feature-card"><span class="feature-emoji">🔬</span><h4 data-i18n="cf2">19 отделений</h4><p data-i18n="cf2d">Полный спектр диагностики</p></div><div class="feature-card"><span class="feature-emoji">👨‍⚕️</span><h4 data-i18n="cf3">50+ врачей</h4><p data-i18n="cf3d">Высшая категория</p></div><div class="feature-card"><span class="feature-emoji">🌟</span><h4 data-i18n="cf4">100% качество</h4><p data-i18n="cf4d">Гарантия качества</p></div></div></div></div></section></div>
+
+<!-- DOCTORS -->
+<div class="page" id="page-doctors"><section class="section" style="padding-top:160px"><div class="section-inner"><div class="section-header reveal"><div class="section-tag" data-i18n="docs_tag">Специалисты</div><h2 data-i18n="docs_title">Врачи высшей категории</h2><p data-i18n="docs_desc">Прием ведут врачи высшей категории, кандидаты и доктора медицинских наук</p></div><div class="doctors-grid reveal"><div class="doctor-card"><div class="doctor-avatar">👨‍⚕️</div><h3>Иногомов Жахонгирхон Рашотхон ули</h3><div class="doctor-specialty" data-i18n="d1s">Кардиолог-Аритмолог</div><p class="doctor-desc" data-i18n="d1d">Кардиолог-Аритмолог высшей категории. Специалист по нарушениям сердечного ритма.</p></div><div class="doctor-card"><div class="doctor-avatar">👨‍⚕️</div><h3>Шермухамедов Дилшод Омонович</h3><div class="doctor-specialty" data-i18n="d2s">Травматолог-ортопед</div><p class="doctor-desc" data-i18n="d2d">Врач Травматолог-ортопед. Лечение травм и заболеваний опорно-двигательного аппарата.</p></div><div class="doctor-card"><div class="doctor-avatar">👨‍⚕️</div><h3>Бекманов Юнус Ибадуллаевич</h3><div class="doctor-specialty" data-i18n="d3s">Нейрохирург</div><p class="doctor-desc" data-i18n="d3d">Абдоминальный врач хирург. Общая хирургия: плановая, экстренная. Бариатрия.</p></div><div class="doctor-card"><div class="doctor-avatar">👨‍⚕️</div><h3>Абдурахманов Отабек Мухамматсолиевич</h3><div class="doctor-specialty" data-i18n="d4s">Гематолог</div><p class="doctor-desc" data-i18n="d4d">Врач-гематолог. Специалист по заболеваниям крови.</p></div></div></div></section></div>
+
+<!-- NEWS -->
+<div class="page" id="page-news"><section class="section" style="padding-top:160px"><div class="section-inner"><div class="section-header reveal"><div class="section-tag" data-i18n="news_tag">Новости</div><h2 data-i18n="news_title">Последние события</h2></div><div class="news-grid reveal"><article class="news-item"><span class="news-emoji">🇹🇷</span><div class="news-date">6-7 Октября 2024</div><h3 data-i18n="n1">Бесплатные консультации ведущего травматолога-ортопеда из Турции</h3><p data-i18n="n1d">Уникальная возможность получить бесплатную консультацию.</p></article><article class="news-item"><span class="news-emoji">👨‍⚕️</span><div class="news-date">6-7 Октября 2024</div><h3 data-i18n="n2">Профессор Gürkan Tellioğlu и Профессор Barbaros Çil в Nano Medical</h3><p data-i18n="n2d">Два лучших турецких онколога проведут бесплатные консультации.</p></article><article class="news-item"><span class="news-emoji">📋</span><div class="news-date" data-i18n="n3d">Полезная информация</div><h3 data-i18n="n3">5 мифов об остеохондрозе позвоночника</h3><p data-i18n="n3p">Развенчиваем популярные мифы о заболевании.</p></article></div></div></section></div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact"><section class="section" style="padding-top:160px;position:relative;overflow:hidden"><div class="sticker" style="top:18%;left:4%;font-size:3rem;animation:float 5s ease-in-out infinite">📞</div><div class="sticker" style="bottom:15%;right:4%;font-size:2.5rem;animation:bounce 3s ease-in-out infinite">💬</div><div class="section-inner"><div class="contact-grid"><div class="contact-text reveal-left"><h2 data-i18n="contact_title">Запишитесь на приём</h2><p data-i18n="contact_desc">Оставьте заявку и мы перезвоним вам в ближайшее время.</p><div><div class="contact-info-item"><span>📍</span><span data-i18n="contact_addr">Ташкент, Узбекистан</span></div><div class="contact-info-item"><span>📧</span><span>info@nanomedicalclinic.com</span></div><div class="contact-info-item"><span>🕐</span><span data-i18n="contact_hrs">Пн-Сб: 8:00 - 20:00</span></div><div class="contact-info-item"><span>📱</span><span>+998 71 200 00 00</span></div></div></div><div class="reveal-right"><form class="contact-form" id="contactForm"><div id="formFields"><div class="form-group"><label data-i18n="f_name">Ваше имя</label><input type="text" id="nameInput" data-i18n-ph="f_name_ph" placeholder="Введите имя" required></div><div class="form-group"><label data-i18n="f_phone">Телефон</label><input type="tel" id="phoneInput" placeholder="+998" required></div><div class="form-group"><label data-i18n="f_msg">Сообщение</label><textarea id="msgInput" data-i18n-ph="f_msg_ph" placeholder="К какому специалисту?"></textarea></div><button type="submit" class="form-submit" data-i18n="f_submit">Отправить заявку</button></div><div class="form-success" id="formSuccess"><div class="icon">✅</div><h3 data-i18n="form_ok_t">Заявка отправлена!</h3><p data-i18n="form_ok_m">Мы свяжемся с вами в ближайшее время</p></div></form></div></div></div></section></div>
+
+<footer class="footer"><div class="footer-inner"><div class="footer-brand"><div class="logo"><span class="logo-icon">+</span> NANO Medical</div><p data-i18n="ft_desc">Ведущий медицинский центр Узбекистана с 20-летним опытом.</p></div><div><h4 data-i18n="ft_svc">Услуги</h4><ul><li><a href="#" data-i18n="svc_cardio">Кардиология</a></li><li><a href="#" data-i18n="svc_nuclear">Нуклеарная медицина</a></li><li><a href="#" data-i18n="svc_dialysis">Гемодиализ</a></li><li><a href="#" data-i18n="svc_neurosurg">Нейрохирургия</a></li></ul></div><div><h4 data-i18n="ft_clinic">Клиника</h4><ul><li><a href="#" onclick="navigateTo('clinic')" data-i18n="nav_clinic">Клиника</a></li><li><a href="#" onclick="navigateTo('doctors')" data-i18n="nav_doctors">Врачи</a></li><li><a href="#" onclick="navigateTo('news')" data-i18n="nav_news">Новости</a></li></ul></div><div><h4 data-i18n="ft_contact">Контакты</h4><ul><li><a href="#" data-i18n="contact_addr">Ташкент, Узбекистан</a></li><li><a href="#">info@nanomedicalclinic.com</a></li><li><a href="#">+998 71 200 00 00</a></li></ul></div></div><div class="footer-bottom">© 2024 Nano Medical Clinic. <span data-i18n="ft_rights">Все права защищены.</span></div></footer>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// === FULL TRANSLATIONS ===
+const T = {
+ru:{nav_home:"Главная",nav_services:"Услуги",nav_clinic:"Клиника",nav_doctors:"Врачи",nav_news:"Новости",nav_cta:"Записаться",hero_tag:"Ведущая клиника Узбекистана",hero_title:"Современная медицина мирового уровня",hero_desc:"Nano Medical Clinic является уникальным, ведущим в Узбекистане современным лечебно-диагностическим, научно-исследовательским медицинским центром. Наша клиника применяет самые современные методы лечения.",hero_btn1:"📞 Записаться на приём",hero_btn2:"🏥 Наши услуги",badge_open:"Открыто",stat_doctors:"Квалифицированные врачи",stat_departments:"Диагностические отделения",stat_experience:"Лет опыта",stat_patients:"Пациентов каждый день",stat_accuracy:"Точность диагностики",welcome_tag:"Добро пожаловать",welcome_title:"Многопрофильная клиника",welcome_desc:"Здесь, в атмосфере покоя и защищенности, Вы сможете расслабиться, восстановить здоровье и набраться сил.",wf1_t:"Современное оборудование",wf1_d:"Мы используем только самое современное оборудование для точной диагностики",wf2_t:"Лучшие клиники-партнёры",wf2_d:"Сотрудничаем с лучшими европейскими клиниками",wf3_t:"Международные стандарты",wf3_d:"Все специалисты стажируются за границей",wf4_t:"Индивидуальный подход",wf4_d:"Каждый пациент имеет собственный план лечения",trust_tag:"Наши показатели",trust_title:"Почему нам доверяют?",tr1:"Качество",tr2:"Удобство",tr3:"Санитария",tr4:"Врачи",tr5:"Отделения",tr6:"Лет опыта",tr7:"Пациентов/день",tr8:"Точность",tr9:"Филиал",services_tag:"Наши услуги",services_title:"Полный спектр медицинских услуг",services_desc:"Комплексное обследование и квалифицированная помощь по 16 направлениям",svc_nuclear:"Нуклеарная медицина",svc_dialysis:"Гемодиализ",svc_neuro:"Невропатология",svc_cardio:"Кардиология",svc_ent:"ЛОР",svc_eye:"Офтальмология",svc_dental:"Стоматология",svc_density:"Денситометрия",svc_lab:"Лаборатория",svc_xray:"Рентген",svc_gyn:"Гинекология",svc_ortho:"Ортопедия",svc_rheum:"Ревматология",svc_endo:"Эндоскопия",svc_physio:"Физиотерапия",svc_neurosurg:"Нейрохирургия",svc_nuclear_d:"Современные методы диагностики и лечения с использованием радиоактивных изотопов",svc_dialysis_d:"Очищение крови опытными клиницистами-нефрологами",svc_neuro_d:"Диагностика и лечение заболеваний нервной системы",svc_cardio_d:"Сердечно-сосудистые заболевания, аритмология",svc_ent_d:"Заболевания уха, горла и носа",svc_eye_d:"Диагностика и лечение заболеваний глаз",svc_dental_d:"Лечение, протезирование, имплантация",svc_density_d:"Измерение плотности костной ткани",svc_lab_d:"Все виды клинических и биохимических анализов",svc_xray_d:"Цифровая рентгенография",svc_gyn_d:"Диагностика, лечение, ведение беременности",svc_ortho_d:"Лечение опорно-двигательного аппарата",svc_rheum_d:"Ревматические заболевания",svc_endo_d:"Гастроскопия, колоноскопия, бронхоскопия",svc_physio_d:"Современные методы реабилитации",svc_neurosurg_d:"Хирургия головного и спинного мозга",clinic_tag:"Наша клиника",clinic_title:"О Nano Medical Clinic",clinic_subtitle:"Ведущий медицинский центр Узбекистана с более чем 20-летним опытом",clinic_p1:"Nano Medical Clinic является уникальным, ведущим в Узбекистане современным лечебно-диагностическим, научно-исследовательским медицинским центром.",clinic_p2:"В подразделениях работают высококлассные специалисты клиницисты-нефрологи, эндокринологи, врачи нуклеарной медицины, невропатологи, кардиологи, офтальмологи, травматологи.",clinic_p3:"Основная цель: высококвалифицированная помощь на уровне мировых стандартов.",cf1:"20+ лет опыта",cf1d:"Более 20 лет успешной работы",cf2:"19 отделений",cf2d:"Полный спектр диагностики",cf3:"50+ врачей",cf3d:"Высшая категория",cf4:"100% качество",cf4d:"Гарантия качества",docs_tag:"Специалисты",docs_title:"Врачи высшей категории",docs_desc:"Прием ведут врачи высшей категории, кандидаты и доктора медицинских наук",d1s:"Кардиолог-Аритмолог",d1d:"Кардиолог-Аритмолог высшей категории. Специалист по нарушениям сердечного ритма.",d2s:"Травматолог-ортопед",d2d:"Врач Травматолог-ортопед. Лечение травм и заболеваний опорно-двигательного аппарата.",d3s:"Нейрохирург",d3d:"Абдоминальный врач хирург. Общая хирургия: плановая, экстренная. Бариатрия.",d4s:"Гематолог",d4d:"Врач-гематолог. Специалист по заболеваниям крови.",news_tag:"Новости",news_title:"Последние события",n1:"Бесплатные консультации ведущего травматолога-ортопеда из Турции",n1d:"Уникальная возможность получить бесплатную консультацию.",n2:"Профессор Gürkan Tellioğlu и Профессор Barbaros Çil в Nano Medical",n2d:"Два лучших турецких онколога проведут бесплатные консультации.",n3d:"Полезная информация",n3:"5 мифов об остеохондрозе позвоночника",n3p:"Развенчиваем популярные мифы о заболевании.",contact_title:"Запишитесь на приём",contact_desc:"Оставьте заявку и мы перезвоним вам в ближайшее время.",contact_addr:"Ташкент, Узбекистан",contact_hrs:"Пн-Сб: 8:00 - 20:00",f_name:"Ваше имя",f_name_ph:"Введите имя",f_phone:"Телефон",f_msg:"Сообщение",f_msg_ph:"К какому специалисту?",f_submit:"Отправить заявку",form_ok_t:"Заявка отправлена!",form_ok_m:"Мы свяжемся с вами в ближайшее время",ft_desc:"Ведущий медицинский центр Узбекистана с 20-летним опытом.",ft_svc:"Услуги",ft_clinic:"Клиника",ft_contact:"Контакты",ft_rights:"Все права защищены."},
+uz:{nav_home:"Bosh sahifa",nav_services:"Xizmatlar",nav_clinic:"Klinika",nav_doctors:"Shifokorlar",nav_news:"Yangiliklar",nav_cta:"Yozilish",hero_tag:"O'zbekistonning yetakchi klinikasi",hero_title:"Jahon darajasidagi zamonaviy tibbiyot",hero_desc:"Nano Medical Clinic O'zbekistondagi yetakchi, noyob diagnostika va ilmiy-tadqiqot tibbiyot markazi. Klinikamiz jahon tibbiyotidagi eng zamonaviy davolash usullarini qo'llaydi.",hero_btn1:"📞 Qabulga yozilish",hero_btn2:"🏥 Xizmatlar",badge_open:"Ochiq",stat_doctors:"Malakali shifokorlar",stat_departments:"Diagnostika bo'limlari",stat_experience:"Yillik tajriba",stat_patients:"Har kuni bemorlar",stat_accuracy:"Diagnostika aniqligi",welcome_tag:"Xush kelibsiz",welcome_title:"Ko'p tarmoqli klinika",welcome_desc:"Bu yerda tinchlik va xavfsizlik muhitida dam olasiz, salomatlikni tiklaysiz va kuch to'playsiz.",wf1_t:"Zamonaviy uskunalar",wf1_d:"Aniq diagnostika uchun eng zamonaviy uskunalardan foydalanamiz",wf2_t:"Eng yaxshi hamkor klinikalar",wf2_d:"Yevropaning eng yaxshi klinikalari bilan hamkorlik qilamiz",wf3_t:"Xalqaro standartlar",wf3_d:"Barcha mutaxassislar xorijda malaka oshirgan",wf4_t:"Individual yondashuv",wf4_d:"Har bir bemor uchun shaxsiy davolash rejasi",trust_tag:"Ko'rsatkichlarimiz",trust_title:"Nima uchun bizga ishonishadi?",tr1:"Sifat",tr2:"Qulaylik",tr3:"Sanitariya",tr4:"Shifokorlar",tr5:"Bo'limlar",tr6:"Yil tajriba",tr7:"Bemor/kun",tr8:"Aniqlik",tr9:"Filial",services_tag:"Xizmatlar",services_title:"Tibbiy xizmatlarning to'liq spektri",services_desc:"16 yo'nalish bo'yicha kompleks tekshiruv va malakali yordam",svc_nuclear:"Yadro tibbiyoti",svc_dialysis:"Gemodializ",svc_neuro:"Nevropatologiya",svc_cardio:"Kardiologiya",svc_ent:"LOR",svc_eye:"Oftalmologiya",svc_dental:"Stomatologiya",svc_density:"Densitometriya",svc_lab:"Laboratoriya",svc_xray:"Rentgen",svc_gyn:"Ginekologiya",svc_ortho:"Ortopediya",svc_rheum:"Revmatologiya",svc_endo:"Endoskopiya",svc_physio:"Fizioterapiya",svc_neurosurg:"Neyroxirurgiya",svc_nuclear_d:"Radioaktiv izotoplar bilan diagnostika va davolash",svc_dialysis_d:"Tajribali nefrolog-shifokorlar tomonidan qon tozalash",svc_neuro_d:"Asab tizimi kasalliklarini diagnostikasi va davolash",svc_cardio_d:"Yurak-qon tomir kasalliklari, aritmologiya",svc_ent_d:"Quloq, tomoq va burun kasalliklari",svc_eye_d:"Ko'z kasalliklarini diagnostikasi va davolash",svc_dental_d:"Davolash, protezlash, implantatsiya",svc_density_d:"Suyak to'qimasi zichligini o'lchash",svc_lab_d:"Barcha turdagi klinik va biokimyoviy tahlillar",svc_xray_d:"Raqamli rentgenografiya",svc_gyn_d:"Diagnostika, davolash, homiladorlikni kuzatish",svc_ortho_d:"Tayanch-harakat apparatini davolash",svc_rheum_d:"Revmatik kasalliklar",svc_endo_d:"Gastroskopiya, kolonoskopiya, bronxoskopiya",svc_physio_d:"Zamonaviy reabilitatsiya usullari",svc_neurosurg_d:"Bosh va orqa miya jarrohlik",clinic_tag:"Bizning klinika",clinic_title:"Nano Medical Clinic haqida",clinic_subtitle:"O'zbekistonning yetakchi tibbiyot markazi, 20 yildan ortiq tajriba",clinic_p1:"Nano Medical Clinic O'zbekistondagi yetakchi zamonaviy diagnostika va ilmiy-tadqiqot tibbiyot markazi.",clinic_p2:"Bo'limlarda yuqori malakali mutaxassislar ishlaydi: nefrologlar, endokrinologlar, yadro tibbiyoti shifokorlari, nevropatologlar, kardiologlar, oftalmologlar, travmatologlar.",clinic_p3:"Asosiy maqsad: jahon standartlarida yuqori malakali tibbiy yordam.",cf1:"20+ yil tajriba",cf1d:"20 yildan ortiq muvaffaqiyat",cf2:"19 bo'lim",cf2d:"To'liq diagnostika spektri",cf3:"50+ shifokor",cf3d:"Oliy toifa",cf4:"100% sifat",cf4d:"Sifat kafolati",docs_tag:"Mutaxassislar",docs_title:"Oliy toifali shifokorlar",docs_desc:"Qabulni oliy toifali shifokorlar, tibbiyot fanlari nomzodlari va doktorlari olib boradi",d1s:"Kardiolog-Aritmolog",d1d:"Oliy toifali Kardiolog-Aritmolog. Yurak ritmi buzilishlari bo'yicha mutaxassis.",d2s:"Travmatolog-ortoped",d2d:"Travmatolog-ortoped shifokori. Tayanch-harakat apparati jarohatlarini davolash.",d3s:"Neyroxirurg",d3d:"Abdominal jarroh. Umumiy jarrohlik: rejaviy, shoshilinch. Bariatriya.",d4s:"Gematolog",d4d:"Gematolog shifokori. Qon kasalliklari bo'yicha mutaxassis.",news_tag:"Yangiliklar",news_title:"So'nggi voqealar",n1:"Turkiyalik yetakchi travmatolog-ortopedning bepul konsultatsiyalari",n1d:"Bepul konsultatsiya olish uchun noyob imkoniyat.",n2:"Professor Gürkan Tellioğlu va Professor Barbaros Çil Nano Medical da",n2d:"Turkiyaning ikki eng yaxshi onkologi bepul konsultatsiya o'tkazadi.",n3d:"Foydali ma'lumot",n3:"Umurtqa osteoxondrozi haqida 5 ta afsona",n3p:"Kasallik haqidagi mashhur afsonalarni rad etamiz.",contact_title:"Qabulga yoziling",contact_desc:"So'rov qoldiring, biz sizga tez orada qo'ng'iroq qilamiz.",contact_addr:"Toshkent, O'zbekiston",contact_hrs:"Du-Sha: 8:00 - 20:00",f_name:"Ismingiz",f_name_ph:"Ism kiriting",f_phone:"Telefon",f_msg:"Xabar",f_msg_ph:"Qaysi mutaxassisga?",f_submit:"So'rov yuborish",form_ok_t:"So'rov yuborildi!",form_ok_m:"Biz siz bilan tez orada bog'lanamiz",ft_desc:"O'zbekiston yetakchi tibbiyot markazi, 20 yillik tajriba.",ft_svc:"Xizmatlar",ft_clinic:"Klinika",ft_contact:"Kontaktlar",ft_rights:"Barcha huquqlar himoyalangan."},
+en:{nav_home:"Home",nav_services:"Services",nav_clinic:"Clinic",nav_doctors:"Doctors",nav_news:"News",nav_cta:"Book Now",hero_tag:"Leading Clinic in Uzbekistan",hero_title:"World-Class Modern Medicine",hero_desc:"Nano Medical Clinic is a unique, leading diagnostic, treatment, and research medical center in Uzbekistan. Our clinic uses the most modern treatment methods available today.",hero_btn1:"📞 Book Appointment",hero_btn2:"🏥 Our Services",badge_open:"Open",stat_doctors:"Qualified Doctors",stat_departments:"Diagnostic Departments",stat_experience:"Years of Experience",stat_patients:"Patients Every Day",stat_accuracy:"Diagnostic Accuracy",welcome_tag:"Welcome",welcome_title:"Multidisciplinary Clinic",welcome_desc:"Here, in an atmosphere of peace and security, you can relax, restore health and gain strength.",wf1_t:"Modern Equipment",wf1_d:"We use only the most modern equipment for accurate diagnostics",wf2_t:"Best Partner Clinics",wf2_d:"We cooperate with the best European clinics",wf3_t:"International Standards",wf3_d:"All specialists train abroad",wf4_t:"Individual Approach",wf4_d:"Each patient has their own treatment plan",trust_tag:"Our Indicators",trust_title:"Why Trust Us?",tr1:"Quality",tr2:"Comfort",tr3:"Sanitation",tr4:"Doctors",tr5:"Departments",tr6:"Years Exp.",tr7:"Patients/day",tr8:"Accuracy",tr9:"Branch",services_tag:"Our Services",services_title:"Full Range of Medical Services",services_desc:"Comprehensive examination and qualified care in 16 directions",svc_nuclear:"Nuclear Medicine",svc_dialysis:"Hemodialysis",svc_neuro:"Neurology",svc_cardio:"Cardiology",svc_ent:"ENT",svc_eye:"Ophthalmology",svc_dental:"Dentistry",svc_density:"Densitometry",svc_lab:"Laboratory",svc_xray:"X-Ray",svc_gyn:"Gynecology",svc_ortho:"Orthopedics",svc_rheum:"Rheumatology",svc_endo:"Endoscopy",svc_physio:"Physiotherapy",svc_neurosurg:"Neurosurgery",svc_nuclear_d:"Modern diagnostics and treatment using radioactive isotopes",svc_dialysis_d:"Blood purification by experienced nephrologists",svc_neuro_d:"Diagnosis and treatment of nervous system diseases",svc_cardio_d:"Cardiovascular diseases, arrhythmology",svc_ent_d:"Ear, throat and nose diseases",svc_eye_d:"Diagnosis and treatment of eye diseases",svc_dental_d:"Treatment, prosthetics, implantation",svc_density_d:"Bone tissue density measurement",svc_lab_d:"All types of clinical and biochemical analyses",svc_xray_d:"Digital radiography",svc_gyn_d:"Diagnostics, treatment, pregnancy management",svc_ortho_d:"Musculoskeletal system treatment",svc_rheum_d:"Rheumatic diseases",svc_endo_d:"Gastroscopy, colonoscopy, bronchoscopy",svc_physio_d:"Modern rehabilitation methods",svc_neurosurg_d:"Brain and spinal cord surgery",clinic_tag:"Our Clinic",clinic_title:"About Nano Medical Clinic",clinic_subtitle:"Leading medical center of Uzbekistan with over 20 years of experience",clinic_p1:"Nano Medical Clinic is a unique, leading modern diagnostic and research medical center in Uzbekistan.",clinic_p2:"Top-class specialists work in departments: nephrologists, endocrinologists, nuclear medicine doctors, neurologists, cardiologists, ophthalmologists, traumatologists.",clinic_p3:"Main goal: highly qualified care at world standards level.",cf1:"20+ Years",cf1d:"Over 20 years of success",cf2:"19 Departments",cf2d:"Full diagnostic range",cf3:"50+ Doctors",cf3d:"Top category",cf4:"100% Quality",cf4d:"Quality guarantee",docs_tag:"Specialists",docs_title:"Top Category Doctors",docs_desc:"Patients are treated by top category doctors, candidates and doctors of medical sciences",d1s:"Cardiologist-Arrhythmologist",d1d:"Top category Cardiologist-Arrhythmologist. Specialist in heart rhythm disorders.",d2s:"Traumatologist-Orthopedist",d2d:"Traumatologist-Orthopedist. Treatment of musculoskeletal injuries.",d3s:"Neurosurgeon",d3d:"Abdominal surgeon. General surgery: planned, emergency. Bariatrics.",d4s:"Hematologist",d4d:"Hematologist. Blood disease specialist.",news_tag:"News",news_title:"Latest Events",n1:"Free consultations from leading Turkish traumatologist-orthopedist",n1d:"Unique opportunity to get a free consultation.",n2:"Professor Gürkan Tellioğlu and Professor Barbaros Çil at Nano Medical",n2d:"Two best Turkish oncologists will hold free consultations.",n3d:"Useful Information",n3:"5 myths about spinal osteochondrosis",n3p:"Debunking popular myths about the disease.",contact_title:"Book an Appointment",contact_desc:"Leave a request and we'll call you back shortly.",contact_addr:"Tashkent, Uzbekistan",contact_hrs:"Mon-Sat: 8:00 AM - 8:00 PM",f_name:"Your Name",f_name_ph:"Enter name",f_phone:"Phone",f_msg:"Message",f_msg_ph:"Which specialist?",f_submit:"Submit Request",form_ok_t:"Request Sent!",form_ok_m:"We'll contact you shortly",ft_desc:"Leading medical center of Uzbekistan with 20 years experience.",ft_svc:"Services",ft_clinic:"Clinic",ft_contact:"Contacts",ft_rights:"All rights reserved."}
+};
+
+let lang='ru';
+
+function switchLang(l){
+    lang=l;
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k=el.getAttribute('data-i18n');
+        if(T[l]&&T[l][k])el.textContent=T[l][k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+        const k=el.getAttribute('data-i18n-ph');
+        if(T[l]&&T[l][k])el.placeholder=T[l][k];
+    });
+    document.documentElement.lang=l==='uz'?'uz':l==='en'?'en':'ru';
+}
+
+function navigateTo(page){document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.animation='none'});const t=document.getElementById('page-'+page);if(t){t.classList.add('active');t.style.animation='none';void t.offsetWidth;t.style.animation='fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both'}document.querySelectorAll('.nav a[data-page]').forEach(a=>a.classList.toggle('active-link',a.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});document.getElementById('nav').classList.remove('active');setTimeout(()=>{document.querySelectorAll('.reveal:not(.visible),.reveal-left:not(.visible),.reveal-right:not(.visible)').forEach(el=>obs.observe(el))},200)}
+document.querySelectorAll('.nav a[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigateTo(a.dataset.page)}));
+function toggleTheme(){const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'light':'dark';localStorage.setItem('nmc-theme',d?'light':'dark')}
+if(localStorage.getItem('nmc-theme')==='light')document.documentElement.dataset.theme='light';
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',scrollY>30);document.getElementById('backTop').classList.toggle('show',scrollY>500)});
+document.getElementById('mobileToggle').addEventListener('click',()=>document.getElementById('nav').classList.toggle('active'));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:0.08});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+const cObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const el=e.target,txt=el.textContent,num=parseInt(txt),suf=txt.replace(/[0-9]/g,'');let c=0;const inc=num/35;const t=setInterval(()=>{c+=inc;if(c>=num){el.textContent=txt;clearInterval(t)}else el.textContent=Math.floor(c)+suf},25);cObs.unobserve(el)}}),{threshold:0.5});
+document.querySelectorAll('.stat-number,.trust-number').forEach(el=>cObs.observe(el));
+const pC=document.getElementById('particles');for(let i=0;i<35;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*14)+'s';p.style.animationDelay=Math.random()*12+'s';p.style.width=p.style.height=(2+Math.random()*4)+'px';p.style.background=['#00f5ff','#4d7cff','#a855f7','#22ffaa','#f472b6'][Math.floor(Math.random()*5)];pC.appendChild(p)}
+
+// Phone
+const phoneInput=document.getElementById('phoneInput');
+phoneInput.addEventListener('input',function(){let val=this.value.replace(/[^\d+]/g,'');if(!val.startsWith('+'))val='+'+val.replace(/\+/g,'');if(val.length>1){let n=val.slice(1).replace(/\D/g,'');if(n.length>3)n=n.slice(0,3)+' '+n.slice(3);if(n.length>7)n=n.slice(0,7)+' '+n.slice(7);if(n.length>10)n=n.slice(0,10)+' '+n.slice(10);if(n.length>13)n=n.slice(0,13)+' '+n.slice(13);val='+'+n}if(val.length>16)val=val.slice(0,16);this.value=val});
+phoneInput.addEventListener('keydown',function(e){const a=['Backspace','Delete','ArrowLeft','ArrowRight','Tab','Home','End'];if(a.includes(e.key))return;if(e.key==='+'&&this.value.length===0)return;if(!/[0-9]/.test(e.key))e.preventDefault()});
+phoneInput.value='+998';
+
+// Form
+document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('nameInput').value.trim();const phone=document.getElementById('phoneInput').value.trim();let valid=true;document.querySelectorAll('#formFields .form-group input').forEach(i=>i.classList.remove('error'));if(!name){document.getElementById('nameInput').classList.add('error');valid=false}if(phone.replace(/\D/g,'').length<9){document.getElementById('phoneInput').classList.add('error');valid=false}if(!valid)return;document.getElementById('formFields').style.display='none';document.getElementById('formSuccess').classList.add('show');setTimeout(()=>{document.getElementById('formFields').style.display='block';document.getElementById('formSuccess').classList.remove('show');this.reset();phoneInput.value='+998'},4000)});
+</script>
+</body>
+</html>
